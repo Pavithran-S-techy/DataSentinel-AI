@@ -3,8 +3,8 @@ POST http://127.0.0.1:8000/api/auth/register/
 Content-Type: application/json
 
 {
-    "username": "analyst1",
-    "email": "analyst@example.com",
+    "username": "analyst2",
+    "email": "analyst2@example.com",
     "password": "TestPass123!",
     "role": "data_analyst"
 }
@@ -14,7 +14,7 @@ POST http://127.0.0.1:8000/api/auth/login/
 Content-Type: application/json
 
 {
-    "username": "analyst1",
+    "username": "analyst2",
     "password": "TestPass123!"
 }
 

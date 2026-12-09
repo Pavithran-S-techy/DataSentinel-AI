@@ -1,0 +1,56 @@
+### 1. Create a project
+POST http://127.0.0.1:8000/api/projects/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+{
+    "name": "ABC Retail Data Monitoring",
+    "description": "Monitor customer and sales datasets."
+}
+
+###
+
+### 2. List all accessible projects
+GET http://127.0.0.1:8000/api/projects/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+###
+
+### 3. View a specific project
+GET http://127.0.0.1:8000/api/projects/2/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+###
+
+### 4. Update a project
+PUT http://127.0.0.1:8000/api/projects/2/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+{
+    "name": "ABC Retail Data Monitoring Updated",
+    "description": "Monitor customer, sales and order datasets."
+}
+
+###
+
+### 5. Delete a project
+DELETE http://127.0.0.1:8000/api/projects/2/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQxMjM4LCJpYXQiOjE3OTY3Mzk0MzgsImp0aSI6Ijg1N2Y0ODJkZTMzODQwOGY5YzM0YWUwZmY5OTQ0YzUxIiwidXNlcl9pZCI6IjMifQ.MWVKRkSJibzzEw1K4B3N92Is9lDLAyAOpiEenonOg0c
+
+###
+
+### 6. List project members
+GET http://127.0.0.1:8000/api/projects/2/members/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+###
+
+### 7. Add a project member
+POST http://127.0.0.1:8000/api/projects/2/members/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2NzQwOTE5LCJpYXQiOjE3OTY3MzkxMTksImp0aSI6ImY5NWM5YzNhMTEzMzQzMzg4MGJkZjYxODFhOGU2MGQ2IiwidXNlcl9pZCI6IjIifQ.wLDvlUMfUl-uVgOO6kzrYJzJT9-OPubfslgvVJQ-QE4
+
+{
+    "user": 3
+}

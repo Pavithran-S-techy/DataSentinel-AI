@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     # Project apps
     'accounts',
     'projects',
+    'datasets',
 ]
 
 
@@ -159,3 +160,5 @@ STATIC_URL = 'static/'
 
 # Default Primary Key
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+MEDIA_ROOT = BASE_DIR / 'media'

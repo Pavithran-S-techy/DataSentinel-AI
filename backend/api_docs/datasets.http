@@ -1,0 +1,68 @@
+### 1. Create a dataset
+POST http://127.0.0.1:8000/api/datasets/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODI0NjAwLCJpYXQiOjE3OTY4MjI4MDAsImp0aSI6IjM5ZWU2OGY2NDVkOTRlOTc5YmZiZjdmYTQ3Y2YwZTU4IiwidXNlcl9pZCI6IjMifQ.QZja5kWbTvTQkMlhsmXrdeEwIaF0laq7tHTZBEa3BdY
+Content-Type: application/json
+
+{
+    "project": 2,
+    "name": "Customer Dataset",
+    "description": "Customer information for monitoring."
+}
+
+###
+
+### 2. List accessible datasets
+GET http://127.0.0.1:8000/api/datasets/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYzMzUyLCJpYXQiOjE3OTcyNjE1NTIsImp0aSI6IjI4ZDE1ZTM4MWUwZjRkM2RhN2UyZDkwY2UzNjQ2MDkyIiwidXNlcl9pZCI6IjMifQ.vcuQR-Tgddn7chv-HJpZPkRe8SMD-BPYBPlWLYzJF4c
+
+###
+
+### 3. View a dataset
+GET http://127.0.0.1:8000/api/datasets/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODI0NjAwLCJpYXQiOjE3OTY4MjI4MDAsImp0aSI6IjM5ZWU2OGY2NDVkOTRlOTc5YmZiZjdmYTQ3Y2YwZTU4IiwidXNlcl9pZCI6IjMifQ.QZja5kWbTvTQkMlhsmXrdeEwIaF0laq7tHTZBEa3BdY
+
+###
+
+### 4. Upload the first version
+POST http://127.0.0.1:8000/api/datasets/1/versions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODI0NjAwLCJpYXQiOjE3OTY4MjI4MDAsImp0aSI6IjM5ZWU2OGY2NDVkOTRlOTc5YmZiZjdmYTQ3Y2YwZTU4IiwidXNlcl9pZCI6IjMifQ.QZja5kWbTvTQkMlhsmXrdeEwIaF0laq7tHTZBEa3BdY
+Content-Type: multipart/form-data; boundary=MyBoundary
+
+--MyBoundary
+Content-Disposition: form-data; name="file"; filename="customers.csv"
+Content-Type: text/csv
+
+< ../sample_data/customers.csv
+--MyBoundary--
+
+###
+
+### 5. List dataset versions
+GET http://127.0.0.1:8000/api/datasets/1/versions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYzMzUyLCJpYXQiOjE3OTcyNjE1NTIsImp0aSI6IjI4ZDE1ZTM4MWUwZjRkM2RhN2UyZDkwY2UzNjQ2MDkyIiwidXNlcl9pZCI6IjMifQ.vcuQR-Tgddn7chv-HJpZPkRe8SMD-BPYBPlWLYzJF4c
+
+###
+
+### 6. Upload another version
+POST http://127.0.0.1:8000/api/datasets/1/versions/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYzMzUyLCJpYXQiOjE3OTcyNjE1NTIsImp0aSI6IjI4ZDE1ZTM4MWUwZjRkM2RhN2UyZDkwY2UzNjQ2MDkyIiwidXNlcl9pZCI6IjMifQ.vcuQR-Tgddn7chv-HJpZPkRe8SMD-BPYBPlWLYzJF4c
+Content-Type: multipart/form-data; boundary=MyBoundary
+
+--MyBoundary
+Content-Disposition: form-data; name="file"; filename="customer_quality_test.csv"
+Content-Type: text/csv
+
+< ../sample_data/customer_quality_test.csv
+--MyBoundary--
+
+# Dataset profiling
+
+### Profile a dataset version
+POST http://127.0.0.1:8000/api/datasets/1/versions/1/profile/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk2ODI1NjQxLCJpYXQiOjE3OTY4MjM4NDEsImp0aSI6Ijk0Y2MyMzNhNDhjZDQ3ZDY5N2E2MDRlZjVhMmIyZDQxIiwidXNlcl9pZCI6IjMifQ.BDHmCzHktE--GjNTSkPa678tMaI8fvQUjbaGNoS4sCQ
+
+# Dataset Quality
+
+### Run data quality assessment
+POST http://127.0.0.1:8000/api/datasets/1/versions/3/quality/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYzMzUyLCJpYXQiOjE3OTcyNjE1NTIsImp0aSI6IjI4ZDE1ZTM4MWUwZjRkM2RhN2UyZDkwY2UzNjQ2MDkyIiwidXNlcl9pZCI6IjMifQ.vcuQR-Tgddn7chv-HJpZPkRe8SMD-BPYBPlWLYzJF4c
